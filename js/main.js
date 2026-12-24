@@ -321,16 +321,27 @@ confirmPopupClose.addEventListener('click', () => {
 // Pills wrapper logic on mobile
 const servePills = document.getElementById("servePills");
 
-document.getElementById("serveLeft").addEventListener("click", () => {
-    servePills.scrollBy({
-        left: -180,
+function scrollServePills(direction) {
+    const maxScroll = servePills.scrollWidth - servePills.clientWidth;
+
+    const currentPosition = servePills.scrollLeft;
+    const scrollAmount = 180;
+
+    const targetPosition = Math.max(
+        0,
+        Math.min(currentPosition + (direction * scrollAmount), maxScroll)
+    );
+
+    servePills.scrollTo({
+        left: targetPosition,
         behavior: "smooth"
     });
+}
+
+document.getElementById("serveLeft").addEventListener("click", () => {
+    scrollServePills(-1);
 });
 
 document.getElementById("serveRight").addEventListener("click", () => {
-    servePills.scrollBy({
-        left: 180,
-        behavior: "smooth"
-    });
+    scrollServePills(1);
 });
