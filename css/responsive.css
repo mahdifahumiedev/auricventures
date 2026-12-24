@@ -639,16 +639,27 @@
     margin-bottom: 1.5rem;
   }
 
-  .emergency-list {
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
+@media (max-width: 768px) {
 
-  .emergency-list span {
-    font-size: 0.65rem;
-    padding: 0.4rem 0.8rem;
-    letter-spacing: 0.1rem;
-  }
+    .emergency-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .emergency-list span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 42px;
+        padding: 0.5rem 0.4rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.06rem;
+        line-height: 1.4;
+    }
+}
 
   .emergency-call-btn {
     width: 100%;
@@ -658,6 +669,12 @@
   }
 }
 
+
+@media (max-width: 900px) {
+  .serve-pills-wrapper{
+    margin-bottom: 25px;
+  }
+}
 
 /*SERVICES SECTION*/
 @media (max-width: 900px) {
@@ -683,6 +700,55 @@
   .service-card {
     flex: 0 0 100%;
   }
+}
+
+
+/* Pills wrapper and scroll  */
+@media (max-width: 768px) {
+
+    .serve-pills-wrapper {
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr) 26px;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .serve-pills {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+        justify-content: flex-start;
+    }
+
+    .serve-pills::-webkit-scrollbar {
+        display: none;
+    }
+
+    .serve-pills span {
+        flex-shrink: 0;
+    }
+
+    .serve-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        margin: 0;
+        align-self: center;
+        line-height: 1;
+    }
 }
 
 

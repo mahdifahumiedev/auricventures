@@ -315,3 +315,22 @@ confirmPopupClose.addEventListener('click', () => {
   submitBtn.disabled = false;
   submitBtn.textContent = "Send Message"
 });
+
+
+
+// Pills wrapper logic on mobile
+const servePills = document.getElementById("servePills");
+
+document.getElementById("serveLeft").addEventListener("click", () => {
+    servePills.scrollBy({
+        left: -180,
+        behavior: "smooth"
+    });
+});
+
+document.getElementById("serveRight").addEventListener("click", () => {
+    servePills.scrollBy({
+        left: 180,
+        behavior: "smooth"
+    });
+});

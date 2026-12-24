@@ -13,13 +13,18 @@
 
     <!-- Fonts -->
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet"> -->
 
     <!-- CSS -->
 
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
 </head>
 
 <body>
@@ -134,17 +139,27 @@
             <h2 class="main-header" style="margin-bottom: 20px;">Services that go above and beyond</h2>
             <!-- <p class="main-text" style="max-width: 1000px;" >Auric ventures provides construction and rennovation to a variety of different properties such as:</p> -->
 
+            <div class="serve-pills-wrapper">
 
-            <!-- Pills -->
-            <div class="serve-pills">
-                <span>Terrace Houses</span>
-                <span>Semi-Detached</span>
-                <span>Bungalows</span>
-                <span>Condominiums</span>
-                <span>Apartments</span>
-                <span>Flats</span>
-                <span>Shop Lots</span>
-                <span>Commercial</span>
+                <button class="serve-arrow serve-arrow-left" id="serveLeft" aria-label="Scroll left">
+                    &#10094;
+                </button>
+
+                <div class="serve-pills" id="servePills">
+                    <span>Terrace Houses</span>
+                    <span>Semi-Detached</span>
+                    <span>Bungalows</span>
+                    <span>Condominiums</span>
+                    <span>Apartments</span>
+                    <span>Flats</span>
+                    <span>Shop Lots</span>
+                    <span>Commercial</span>
+                </div>
+
+                <button class="serve-arrow serve-arrow-right" id="serveRight" aria-label="Scroll right">
+                    &#10095;
+                </button>
+
             </div>
 
             <!-- Scroll Wrapper -->
