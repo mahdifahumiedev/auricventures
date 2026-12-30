@@ -268,54 +268,102 @@ nextBtn.addEventListener('click', () => {
 startAutoScrollTestimonials(); // kick off auto-scroll on page load
 
 
-//EMAILJS AND BUTTON POPUP
-// Initialize EmailJS with your Public Key
-emailjs.init('p-73WghA1x_BEhal6');
 
+// ==========================================
+// EMAILJS CONTACT FORM
+// ==========================================
+
+// EmailJS configuration
+emailjs.init({
+    publicKey: 'pBOWUEp2CW2eHKb7y'
+});
+
+// EmailJS IDs
+const EMAIL_SERVICE_ID = 'service_nfnd4gi';
+const CONTACT_TEMPLATE_ID = 'template_z1d4wni';
+const AUTOREPLY_TEMPLATE_ID = 'template_3aubk5g';
+
+// Form elements
 const contactForm = document.getElementById('contactForm');
 const confirmPopup = document.getElementById('confirmPopup');
 const confirmPopupClose = document.getElementById('confirmPopupClose');
-const submitBtn = contactForm.querySelector('.btn-form');
 
-contactForm.addEventListener('submit', function (e) {
-  e.preventDefault(); // stops the default page-reload behavior
+if (contactForm) {
 
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'Sending...';
+    const submitBtn = contactForm.querySelector('.btn-form');
 
-  const formData = {
-    name: contactForm.name.value,
-    phone: contactForm.phone.value,
-    email: contactForm.email.value,
-    location: contactForm.location.value,
-    message: contactForm.message.value
-  };
+    contactForm.addEventListener('submit', async function (e) {
 
-  // Send email #1 — notifies the business
-  emailjs.send('service_fnc01t2', 'template_kidzw8f', formData)
-    .then(() => {
-      // Send email #2 — auto-reply to the customer
-      return emailjs.send('service_fnc01t2', 'template_z594amw', formData);
-    })
-    .then(() => {
-      // Both emails sent successfully — show the popup
-      contactForm.reset();
-      confirmPopup.classList.add('open');
-    })
-    .catch((error) => {
-      console.error('Email send failed:', error);
-      alert('Something went wrong sending your message. Please try again or contact us directly.');
+        e.preventDefault();
+
+        // Prevent duplicate submissions
+        if (submitBtn.disabled) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        // Collect form data
+        const formData = {
+            name: contactForm.name.value.trim(),
+            phone: contactForm.phone.value.trim(),
+            email: contactForm.email.value.trim(),
+            location: contactForm.location.value.trim(),
+            message: contactForm.message.value.trim()
+        };
+
+        try {
+
+            // 1. Send notification to Auric Ventures
+            await emailjs.send(
+                EMAIL_SERVICE_ID,
+                CONTACT_TEMPLATE_ID,
+                formData
+            );
+
+            // 2. Send confirmation email to customer
+            await emailjs.send(
+                EMAIL_SERVICE_ID,
+                AUTOREPLY_TEMPLATE_ID,
+                formData
+            );
+
+            // Both emails sent successfully
+            contactForm.reset();
+
+            if (confirmPopup) {
+                confirmPopup.classList.add('open');
+            }
+
+        } catch (error) {
+
+            console.error('EmailJS error:', error);
+
+            alert(
+                'We could not send your message. Please try again or contact us directly through WhatsApp.'
+            );
+
+        } finally {
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+
+        }
+
     });
-});
+}
 
 
+// ==========================================
+// CONFIRMATION POPUP
+// ==========================================
 
-confirmPopupClose.addEventListener('click', () => {
-  confirmPopup.classList.remove('open');
-  submitBtn.disabled = false;
-  submitBtn.textContent = "Send Message"
-});
+if (confirmPopupClose && confirmPopup) {
 
+    confirmPopupClose.addEventListener('click', () => {
+        confirmPopup.classList.remove('open');
+    });
+
+}
 
 
 // Pills wrapper logic on mobile
