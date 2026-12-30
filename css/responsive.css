@@ -42,7 +42,7 @@
   }
 
   .hero-sub {
-    font-size: 0.4rem;
+    font-size: 0.3rem !important;
   }
 
   .nav-links {
